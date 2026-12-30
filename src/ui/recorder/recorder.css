@@ -1,0 +1,99 @@
+.recorder-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.recorder-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.recorder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.recorder-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recorder-intro h1 {
+  font-size: 19px;
+}
+
+.recorder-intro p {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.rec-rows {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.rec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  background-color: var(--bg);
+}
+
+.rec-row + .rec-row {
+  border-top: 1px solid var(--border);
+}
+
+.rec-row-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rec-row-label svg {
+  width: 17px;
+  height: 17px;
+  color: var(--ink-secondary);
+}
+
+.live-timer {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  padding-block: 6px;
+}
+
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.live-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}

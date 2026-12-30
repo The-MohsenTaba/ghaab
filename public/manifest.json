@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "قاب — ضبط صفحه مرورگر",
+  "short_name": "قاب",
+  "version": "1.0.0",
+  "description": "ابزار ساده، سریع و شیک برای ضبط تب و صفحه مرورگر با امکان بی‌صدا کردن، تغییر نام فایل و انتخاب مسیر ذخیره.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "قاب — ضبط صفحه مرورگر",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "downloads",
+    "storage"
+  ],
+  "commands": {
+    "toggle-recording": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "شروع یا توقف ضبط"
+    },
+    "toggle-mute": {
+      "suggested_key": {
+        "default": "Alt+Shift+M",
+        "mac": "Alt+Shift+M"
+      },
+      "description": "بی‌صدا یا وصل کردن صدای ضبط"
+    }
+  }
+}
