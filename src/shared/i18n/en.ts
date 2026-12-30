@@ -85,6 +85,11 @@ export const en: TranslationDict = {
   qualityStandard: 'Standard (1080p)',
   qualityHigh: 'High (native)',
 
+  formatLabel: 'Video format',
+  formatMp4: 'MP4 (Recommended — universal)',
+  formatWebm: 'WebM (Seekable)',
+  formatHelp: 'Outputs a fully indexed file so seeking works smoothly in every player.',
+
   frameRateLabel: 'Frame rate',
   fps30: '30 fps',
   fps60: '60 fps',

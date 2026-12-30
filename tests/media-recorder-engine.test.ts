@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
+import { getMimeCandidatesForFormat } from '../src/shared/constants/defaults';
 import { ElapsedTimer, pickSupportedMimeType } from '../src/core/media-recorder-engine';
+
+describe('getMimeCandidatesForFormat', () => {
+  it('prefers MP4 codecs first when format is mp4 with WebM fallback', () => {
+    const candidates = getMimeCandidatesForFormat('mp4');
+    expect(candidates[0].startsWith('video/mp4')).toBe(true);
+    expect(candidates.some((c) => c.startsWith('video/webm'))).toBe(true);
+  });
+
+  it('uses only WebM codecs when format is webm', () => {
+    const candidates = getMimeCandidatesForFormat('webm');
+    expect(candidates.every((c) => c.startsWith('video/webm'))).toBe(true);
+  });
+});
 
 describe('pickSupportedMimeType', () => {
   it('picks the first supported candidate in priority order', () => {

@@ -1,4 +1,4 @@
-import type { ExtensionSettings } from '../types/settings';
+import type { ExtensionSettings, OutputFormat } from '../types/settings';
 import type { QualityPresetSpec, RecordingSessionState } from '../types/recording';
 
 export const SETTINGS_SCHEMA_VERSION = 1;
@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   startMuted: false,
   monitorTabAudio: true,
   quality: 'standard',
+  outputFormat: 'mp4',
   frameRate: 30,
   countdownSeconds: 0,
   theme: 'system',
@@ -73,13 +74,30 @@ export const QUALITY_PRESETS: Record<ExtensionSettings['quality'], QualityPreset
   },
 };
 
-export const PREFERRED_MIME_TYPES = [
+export const MP4_MIME_TYPES = [
+  'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+  'video/mp4;codecs=avc1,mp4a.40.2',
+  'video/mp4;codecs=avc1.42E01E',
+  'video/mp4;codecs=avc1',
+  'video/mp4',
+] as const;
+
+export const WEBM_MIME_TYPES = [
   'video/webm;codecs=vp9,opus',
   'video/webm;codecs=vp8,opus',
   'video/webm;codecs=vp9',
   'video/webm;codecs=vp8',
   'video/webm',
 ] as const;
+
+export const PREFERRED_MIME_TYPES = [
+  ...MP4_MIME_TYPES,
+  ...WEBM_MIME_TYPES,
+] as const;
+
+export function getMimeCandidatesForFormat(format: OutputFormat): readonly string[] {
+  return format === 'mp4' ? PREFERRED_MIME_TYPES : WEBM_MIME_TYPES;
+}
 
 export const MAX_RECENT_RECORDINGS = 10;
 export const MAX_PENDING_AGE_MS = 24 * 60 * 60 * 1000;

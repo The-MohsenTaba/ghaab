@@ -44,6 +44,7 @@ describe('sanitizeSubfolderPath', () => {
 describe('buildRelativeDownloadPath', () => {
   it('combines sanitized subfolder and filename without leading slash', () => {
     expect(buildRelativeDownloadPath('Ghab/Clips', 'جلسه.webm')).toBe('Ghab/Clips/جلسه.webm');
+    expect(buildRelativeDownloadPath('Ghab/Clips', 'جلسه.mp4')).toBe('Ghab/Clips/جلسه.mp4');
     expect(buildRelativeDownloadPath('', 'demo')).toBe('demo.webm');
   });
 });

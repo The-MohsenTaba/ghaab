@@ -1,5 +1,9 @@
-import { PREFERRED_MIME_TYPES, QUALITY_PRESETS } from '../shared/constants/defaults';
-import type { QualityPreset } from '../shared/types/settings';
+import {
+  getMimeCandidatesForFormat,
+  PREFERRED_MIME_TYPES,
+  QUALITY_PRESETS,
+} from '../shared/constants/defaults';
+import type { OutputFormat, QualityPreset } from '../shared/types/settings';
 
 /**
  * Selects the highest-priority supported MIME type from candidates.
@@ -72,6 +76,7 @@ export interface MediaRecorderEngineOptions {
   videoTrack: MediaStreamTrack;
   audioTrack: MediaStreamTrack | null;
   quality: QualityPreset;
+  outputFormat?: OutputFormat;
   onTick?: (elapsedMs: number) => void;
   onTrackEnded?: () => void;
 }
@@ -108,7 +113,8 @@ export class MediaRecorderEngine {
     }
     this.composedStream = new MediaStream(tracks);
 
-    this.mimeType = pickSupportedMimeType(PREFERRED_MIME_TYPES);
+    const candidates = getMimeCandidatesForFormat(options.outputFormat ?? 'mp4');
+    this.mimeType = pickSupportedMimeType(candidates);
     const preset = QUALITY_PRESETS[options.quality];
 
     const recorderOptions: MediaRecorderOptions = {

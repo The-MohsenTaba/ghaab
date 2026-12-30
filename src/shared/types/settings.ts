@@ -4,6 +4,8 @@ export type CaptureSource = 'tab' | 'screen';
 
 export type QualityPreset = 'standard' | 'compact' | 'high';
 
+export type OutputFormat = 'mp4' | 'webm';
+
 export type FrameRateOption = 30 | 60;
 
 export type ThemeMode = 'system' | 'light' | 'dark';
@@ -25,6 +27,7 @@ export interface ExtensionSettings {
   startMuted: boolean;
   monitorTabAudio: boolean;
   quality: QualityPreset;
+  outputFormat: OutputFormat;
   frameRate: FrameRateOption;
   countdownSeconds: CountdownSeconds;
   theme: ThemeMode;

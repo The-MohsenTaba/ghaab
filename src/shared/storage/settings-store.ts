@@ -5,6 +5,7 @@ import type {
   ExtensionSettings,
   FrameRateOption,
   LocaleCode,
+  OutputFormat,
   QualityPreset,
   SaveMode,
   ThemeMode,
@@ -14,6 +15,7 @@ import { sanitizeSubfolderPath } from '../utils/filename';
 const VALID_SOURCES = new Set<CaptureSource>(['tab', 'screen']);
 const VALID_SAVE_MODES = new Set<SaveMode>(['downloads-subfolder', 'save-as', 'custom-folder']);
 const VALID_QUALITIES = new Set<QualityPreset>(['compact', 'standard', 'high']);
+const VALID_OUTPUT_FORMATS = new Set<OutputFormat>(['mp4', 'webm']);
 const VALID_FPS = new Set<FrameRateOption>([30, 60]);
 const VALID_THEMES = new Set<ThemeMode>(['system', 'light', 'dark']);
 const VALID_LOCALES = new Set<LocaleCode>(['fa', 'en']);
@@ -45,6 +47,10 @@ export function normalizeSettings(raw: unknown): ExtensionSettings {
   const quality = VALID_QUALITIES.has(input.quality as QualityPreset)
     ? (input.quality as QualityPreset)
     : DEFAULT_SETTINGS.quality;
+
+  const outputFormat = VALID_OUTPUT_FORMATS.has(input.outputFormat as OutputFormat)
+    ? (input.outputFormat as OutputFormat)
+    : DEFAULT_SETTINGS.outputFormat;
 
   const frameRate = VALID_FPS.has(input.frameRate as FrameRateOption)
     ? (input.frameRate as FrameRateOption)
@@ -82,6 +88,7 @@ export function normalizeSettings(raw: unknown): ExtensionSettings {
     startMuted: asBoolean(input.startMuted, DEFAULT_SETTINGS.startMuted),
     monitorTabAudio: asBoolean(input.monitorTabAudio, DEFAULT_SETTINGS.monitorTabAudio),
     quality,
+    outputFormat,
     frameRate,
     countdownSeconds,
     theme,

@@ -6,6 +6,7 @@ import {
   extensionFromMimeType,
   sanitizeFilename,
 } from '../shared/utils/filename';
+import { remuxForSeekability } from './remux-service';
 
 interface DirectoryHandleWithPermission extends FileSystemDirectoryHandle {
   queryPermission?(descriptor?: { mode?: 'read' | 'readwrite' }): Promise<PermissionState>;
@@ -19,17 +20,20 @@ export type SaveOutcome =
       relativePath: string;
       filename: string;
       saveAs: boolean;
+      sizeBytes: number;
     }
   | {
       outcome: 'saved-direct';
       filename: string;
       savedPath: string;
+      sizeBytes: number;
     }
   | {
       outcome: 'needs-review';
       pendingId: string;
       reason: PendingReason;
       filename: string;
+      sizeBytes: number;
     };
 
 export interface FinalizeSaveInput {
@@ -102,18 +106,25 @@ export async function ensureDirectoryPermission(
 }
 
 export async function finalizeAndSaveRecording(input: FinalizeSaveInput): Promise<SaveOutcome> {
-  const ext = extensionFromMimeType(input.mimeType);
+  const prepared = await remuxForSeekability(
+    input.blob,
+    input.mimeType,
+    input.settings.outputFormat,
+  );
+  const ext = extensionFromMimeType(prepared.mimeType);
   const cleanFilename = sanitizeFilename(input.filename, 'ghab-recording', ext);
+  const finalBlob = prepared.blob;
+  const finalMimeType = prepared.mimeType;
 
   if (input.settings.reviewBeforeSave) {
     const pendingId = generateId();
     await savePendingRecording({
       id: pendingId,
-      blob: input.blob,
+      blob: finalBlob,
       filename: cleanFilename,
-      mimeType: input.mimeType,
+      mimeType: finalMimeType,
       durationMs: input.durationMs,
-      sizeBytes: input.blob.size,
+      sizeBytes: finalBlob.size,
       createdAt: Date.now(),
       reason: 'review',
     });
@@ -122,6 +133,7 @@ export async function finalizeAndSaveRecording(input: FinalizeSaveInput): Promis
       pendingId,
       reason: 'review',
       filename: cleanFilename,
+      sizeBytes: finalBlob.size,
     };
   }
 
@@ -129,11 +141,12 @@ export async function finalizeAndSaveRecording(input: FinalizeSaveInput): Promis
     try {
       const handle = await getDirectoryHandle();
       if (handle && (await ensureDirectoryPermission(handle, false))) {
-        const saved = await writeBlobToDirectory(handle, cleanFilename, input.blob);
+        const saved = await writeBlobToDirectory(handle, cleanFilename, finalBlob);
         return {
           outcome: 'saved-direct',
           filename: saved.filename,
           savedPath: saved.savedPath,
+          sizeBytes: finalBlob.size,
         };
       }
     } catch {
@@ -143,11 +156,11 @@ export async function finalizeAndSaveRecording(input: FinalizeSaveInput): Promis
     const pendingId = generateId();
     await savePendingRecording({
       id: pendingId,
-      blob: input.blob,
+      blob: finalBlob,
       filename: cleanFilename,
-      mimeType: input.mimeType,
+      mimeType: finalMimeType,
       durationMs: input.durationMs,
-      sizeBytes: input.blob.size,
+      sizeBytes: finalBlob.size,
       createdAt: Date.now(),
       reason: 'folder-permission',
     });
@@ -156,10 +169,11 @@ export async function finalizeAndSaveRecording(input: FinalizeSaveInput): Promis
       pendingId,
       reason: 'folder-permission',
       filename: cleanFilename,
+      sizeBytes: finalBlob.size,
     };
   }
 
-  const blobUrl = URL.createObjectURL(input.blob);
+  const blobUrl = URL.createObjectURL(finalBlob);
   const isSaveAs = input.settings.saveMode === 'save-as';
   const relativePath = isSaveAs
     ? cleanFilename
@@ -171,6 +185,7 @@ export async function finalizeAndSaveRecording(input: FinalizeSaveInput): Promis
     relativePath,
     filename: cleanFilename,
     saveAs: isSaveAs,
+    sizeBytes: finalBlob.size,
   };
 }
 

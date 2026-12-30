@@ -97,6 +97,7 @@ async function startCapture(payload: OffscreenStartPayload): Promise<void> {
       videoTrack,
       audioTrack: mixer.getOutputTrack(),
       quality: payload.settings.quality,
+      outputFormat: payload.settings.outputFormat,
       onTick: (elapsedMs) => {
         void sendRuntimeMessage({
           target: 'background',
@@ -181,7 +182,7 @@ async function stopCapture(): Promise<void> {
           saveAs: outcome.saveAs,
           saveMode: cap.settings.saveMode,
           durationMs: result.durationMs,
-          sizeBytes: result.sizeBytes,
+          sizeBytes: outcome.sizeBytes,
         },
       });
     } else if (outcome.outcome === 'saved-direct') {
@@ -194,7 +195,7 @@ async function stopCapture(): Promise<void> {
           savedPath: outcome.savedPath,
           saveMode: cap.settings.saveMode,
           durationMs: result.durationMs,
-          sizeBytes: result.sizeBytes,
+          sizeBytes: outcome.sizeBytes,
         },
       });
     } else {
@@ -207,7 +208,7 @@ async function stopCapture(): Promise<void> {
           reason: outcome.reason,
           filename: outcome.filename,
           durationMs: result.durationMs,
-          sizeBytes: result.sizeBytes,
+          sizeBytes: outcome.sizeBytes,
         },
       });
     }

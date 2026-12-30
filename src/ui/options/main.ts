@@ -16,6 +16,7 @@ import type {
   ExtensionSettings,
   FrameRateOption,
   LocaleCode,
+  OutputFormat,
   QualityPreset,
   SaveMode,
   ThemeMode,
@@ -71,7 +72,7 @@ function getPreviewFilename(): string {
   const base = renderFilenameTemplate(settings.filenameTemplate, {
     tabTitle: 'Meeting Notes',
   });
-  return `${base}.webm`;
+  return `${base}.${settings.outputFormat}`;
 }
 
 function getSubfolderPreview(): string {
@@ -170,7 +171,7 @@ function render(): void {
           <label class="field-label" for="input-template">${escapeHtml(t.filenameTemplateLabel)}</label>
           <div class="input-wrap">
             <input id="input-template" class="text-input" type="text" dir="ltr" value="${escapeHtml(settings.filenameTemplate)}" />
-            <span class="input-suffix">.webm</span>
+            <span class="input-suffix">.${escapeHtml(settings.outputFormat)}</span>
           </div>
           <div class="token-row">
             <span class="hint-text">${escapeHtml(t.filenameTemplateHelp)}</span>
@@ -195,6 +196,17 @@ function render(): void {
 
       <section class="settings-section" aria-labelledby="sec-av">
         <h2 class="section-heading" id="sec-av">${escapeHtml(t.sectionAudioVideoTitle)}</h2>
+
+        <div class="setting-row">
+          <div class="setting-label-group">
+            <label class="setting-label" for="select-format">${escapeHtml(t.formatLabel)}</label>
+            <span class="setting-help">${escapeHtml(t.formatHelp)}</span>
+          </div>
+          <select id="select-format" class="select-input">
+            <option value="mp4" ${settings.outputFormat === 'mp4' ? 'selected' : ''}>${escapeHtml(t.formatMp4)}</option>
+            <option value="webm" ${settings.outputFormat === 'webm' ? 'selected' : ''}>${escapeHtml(t.formatWebm)}</option>
+          </select>
+        </div>
 
         <div class="setting-row">
           <label class="setting-label" for="select-quality">${escapeHtml(t.qualityLabel)}</label>
@@ -362,6 +374,10 @@ function bindEvents(): void {
 
   appEl.querySelector<HTMLInputElement>('#toggle-review')?.addEventListener('change', (e) => {
     void applyPatch({ reviewBeforeSave: (e.target as HTMLInputElement).checked });
+  });
+
+  appEl.querySelector<HTMLSelectElement>('#select-format')?.addEventListener('change', (e) => {
+    void applyPatch({ outputFormat: (e.target as HTMLSelectElement).value as OutputFormat }, true);
   });
 
   appEl.querySelector<HTMLSelectElement>('#select-quality')?.addEventListener('change', (e) => {

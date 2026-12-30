@@ -150,7 +150,7 @@ function renderIdle(): void {
               placeholder="${escapeHtml(t.filenamePlaceholder)}"
               value="${escapeHtml(draftFilename)}"
             />
-            <span class="input-suffix">.webm</span>
+            <span class="input-suffix">.${escapeHtml(settings.outputFormat)}</span>
           </div>
         </div>
 
@@ -340,7 +340,7 @@ function renderActive(): void {
                 spellcheck="false"
                 value="${escapeHtml(session.filename)}"
               />
-              <span class="input-suffix">.webm</span>
+              <span class="input-suffix">.${escapeHtml(settings.outputFormat)}</span>
             </div>
             <span class="hint-text">${escapeHtml(t.liveRenameHint)}</span>
           </div>

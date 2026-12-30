@@ -15,6 +15,7 @@ describe('normalizeSettings', () => {
       saveMode: 'ftp',
       subfolderPath: '../../Clips\\2026',
       quality: 'ultra-8k',
+      outputFormat: 'avi',
       frameRate: 144,
       theme: 'neon',
       locale: 'fr',
@@ -28,6 +29,7 @@ describe('normalizeSettings', () => {
     expect(result.saveMode).toBe(DEFAULT_SETTINGS.saveMode);
     expect(result.subfolderPath).toBe('Clips/2026');
     expect(result.quality).toBe(DEFAULT_SETTINGS.quality);
+    expect(result.outputFormat).toBe('mp4');
     expect(result.frameRate).toBe(DEFAULT_SETTINGS.frameRate);
     expect(result.theme).toBe(DEFAULT_SETTINGS.theme);
     expect(result.locale).toBe(DEFAULT_SETTINGS.locale);
@@ -41,6 +43,7 @@ describe('normalizeSettings', () => {
       saveMode: 'custom-folder',
       customFolderName: 'Videos',
       quality: 'high',
+      outputFormat: 'webm',
       frameRate: 60,
       locale: 'en',
       theme: 'dark',
@@ -51,6 +54,7 @@ describe('normalizeSettings', () => {
     expect(result.saveMode).toBe('custom-folder');
     expect(result.customFolderName).toBe('Videos');
     expect(result.quality).toBe('high');
+    expect(result.outputFormat).toBe('webm');
     expect(result.frameRate).toBe(60);
     expect(result.locale).toBe('en');
     expect(result.theme).toBe('dark');

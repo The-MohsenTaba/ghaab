@@ -66,12 +66,23 @@ export function sanitizeSubfolderPath(raw: string): string {
   return segments.join('/');
 }
 
+function detectKnownExtension(name: string): string | null {
+  const match = name.trim().match(/\.(mp4|webm|ogv)$/i);
+  return match ? match[1].toLowerCase() : null;
+}
+
+function stripKnownExtension(name: string): string {
+  return name.trim().replace(/\.(mp4|webm|ogv)$/i, '');
+}
+
 /**
  * Combines a sanitized subfolder path and filename into a Chrome downloads relative path.
+ * Preserves an explicit .mp4/.webm/.ogv extension when present.
  */
 export function buildRelativeDownloadPath(subfolder: string, filename: string): string {
   const cleanFolder = sanitizeSubfolderPath(subfolder);
-  const cleanFile = sanitizeFilename(filename);
+  const ext = detectKnownExtension(filename) ?? 'webm';
+  const cleanFile = sanitizeFilename(filename, 'ghab-recording', ext);
   return cleanFolder ? `${cleanFolder}/${cleanFile}` : cleanFile;
 }
 
@@ -102,7 +113,7 @@ export function renderFilenameTemplate(template: string, context: TemplateContex
   const timePart = `${pad2(now.getHours())}-${pad2(now.getMinutes())}-${pad2(now.getSeconds())}`;
   const tabPart = cleanTabSlug(context.tabTitle);
 
-  const source = template.trim() || 'ghab-{date}-{time}';
+  const source = stripKnownExtension(template.trim()) || 'ghab-{date}-{time}';
   const rendered = source
     .replace(/\{date\}/gi, datePart)
     .replace(/\{time\}/gi, timePart)

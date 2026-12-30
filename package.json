@@ -13,7 +13,8 @@
     "package": "npm run build && python3 -c \"import shutil; shutil.make_archive('ghab-extension', 'zip', 'dist')\""
   },
   "dependencies": {
-    "@fontsource/vazirmatn": "^5.1.1"
+    "@fontsource/vazirmatn": "^5.1.1",
+    "mediabunny": "^1.66.8"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.287",

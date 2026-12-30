@@ -117,7 +117,7 @@ function renderScreenSetup(): void {
           <label class="field-label" for="rec-filename">${escapeHtml(t.filenameLabel)}</label>
           <div class="input-wrap">
             <input id="rec-filename" class="text-input" type="text" dir="ltr" value="${escapeHtml(draftFilename)}" placeholder="${escapeHtml(t.filenamePlaceholder)}" />
-            <span class="input-suffix">.webm</span>
+            <span class="input-suffix">.${escapeHtml(settings.outputFormat)}</span>
           </div>
         </div>
 
@@ -191,7 +191,7 @@ function renderScreenActive(): void {
           <label class="field-label" for="rec-live-name">${escapeHtml(t.filenameLabel)}</label>
           <div class="input-wrap">
             <input id="rec-live-name" class="text-input" type="text" dir="ltr" value="${escapeHtml(draftFilename)}" />
-            <span class="input-suffix">.webm</span>
+            <span class="input-suffix">.${escapeHtml(settings.outputFormat)}</span>
           </div>
         </div>
 
@@ -383,6 +383,7 @@ async function startScreenCapture(): Promise<void> {
     videoTrack,
     audioTrack: mixer.getOutputTrack(),
     quality: settings.quality,
+    outputFormat: settings.outputFormat,
     onTick: (ms) => {
       elapsedMs = ms;
       updateActiveControls();
@@ -484,7 +485,7 @@ async function stopCapture(): Promise<void> {
           saveAs: outcome.saveAs,
           saveMode: settings.saveMode,
           durationMs: result.durationMs,
-          sizeBytes: result.sizeBytes,
+          sizeBytes: outcome.sizeBytes,
         },
       });
       phase = 'saved';
@@ -501,7 +502,7 @@ async function stopCapture(): Promise<void> {
           savedPath: outcome.savedPath,
           saveMode: settings.saveMode,
           durationMs: result.durationMs,
-          sizeBytes: result.sizeBytes,
+          sizeBytes: outcome.sizeBytes,
         },
       });
       phase = 'saved';
@@ -517,7 +518,7 @@ async function stopCapture(): Promise<void> {
           reason: outcome.reason,
           filename: outcome.filename,
           durationMs: result.durationMs,
-          sizeBytes: result.sizeBytes,
+          sizeBytes: outcome.sizeBytes,
         },
       });
       phase = 'setup';
